@@ -98,6 +98,10 @@ export default function Ordini() {
     const name = o.items?.name ?? o.item_id
     const delivered = !!o.delivered_at
     const pending = o.status === 'pending'
+    // L'etichetta dice sempre di chi è la prossima mossa: diversa per chi compra e per chi vende.
+    const label = !pending ? STATUS[o.status]
+      : buyer ? (delivered ? 'Da ritirare' : 'In consegna')
+      : (delivered ? 'Consegnato' : 'Da consegnare')
     return (
       <Card style={[s.order, wide && s.orderWide]}>
         <View style={s.orderDetails}>
@@ -106,7 +110,7 @@ export default function Ordini() {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Txt variant="title">{fmt(o.quantity * o.lot_size)} × {name}</Txt>
               {o.lot_size > 1 && <Txt variant="muted">{lots(o.quantity)} da {fmt(o.lot_size)}</Txt>}
-              <Txt variant="muted">{buyer ? `Acquisto da ${o.seller?.username}` : `Vendita a ${o.buyer?.username}`} · {fmtDate(o.created_at)}</Txt>
+              <Txt variant="muted">{buyer ? `Venditore: ${o.seller?.username}` : `Venduto a ${o.buyer?.username}`} · {fmtDate(o.created_at)}</Txt>
             </View>
           </View>
           <View style={{ marginTop: 8 }}>
@@ -122,7 +126,7 @@ export default function Ordini() {
             </Txt>
           )}
           <View style={{ marginTop: 8 }}>
-            <Badge text={pending ? (delivered ? 'Consegnato' : 'Da consegnare') : STATUS[o.status]} tone={TONE[o.status]} />
+              <Badge text={label} tone={TONE[o.status]} />
           </View>
         </View>
         {pending && (

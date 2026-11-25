@@ -32,12 +32,19 @@ const big = (color: string, glow: string): TextStyle => ({
   textShadowColor: glow, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 12,
 })
 
+// Riquadri colorati come i vecchi pulsanti di Offerte e Richieste, ma più scuri,
+// così il numero acceso sopra resta leggibile.
+const OFFERS_TINT = '#11321c'
+const REQUESTS_TINT = '#3b2b07'
+// Sui riquadri colorati le etichette non seguono il tema, come sui pulsanti nav.
+const onTint: TextStyle = { color: '#d8d8d8' }
+
 // Riquadro della Home. Con onPress si può toccare: il tasso per gli admin, Offerte e Richieste per tutti.
-function Tile({ onPress, short, children }: { onPress?: () => void; short: boolean; children: ReactNode }) {
+function Tile({ onPress, short, tint, children }: { onPress?: () => void; short: boolean; tint?: string; children: ReactNode }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined}
       style={({ pressed }) => [{ flex: 1 }, pressed && { opacity: 0.8 }]}>
-      <Card style={{ flex: 1, padding: short ? 10 : 12 }}>{children}</Card>
+      <Card style={[{ flex: 1, padding: short ? 10 : 12 }, !!tint && { backgroundColor: tint }]}>{children}</Card>
     </Pressable>
   )
 }
@@ -140,17 +147,17 @@ export default function Home() {
       </Tile>
     ),
     offers: (
-      <Tile short={short} onPress={() => router.navigate('/offerte')}>
-        <Txt variant="muted">{short ? 'Offerte' : 'Offerte attive'}</Txt>
+      <Tile short={short} tint={OFFERS_TINT} onPress={() => router.navigate('/offerte')}>
+        <Txt variant="muted" style={onTint}>{short ? 'Offerte' : 'Offerte attive'}</Txt>
         <Txt style={big('#7ed348', 'rgba(126, 211, 72, 0.75)')}>{fmt(stats.offers)}</Txt>
-        <Txt variant="muted">+{fmt(stats.newOffers)} oggi</Txt>
+        <Txt variant="muted" style={onTint}>+{fmt(stats.newOffers)} oggi</Txt>
       </Tile>
     ),
     requests: (
-      <Tile short={short} onPress={() => router.navigate('/richieste')}>
-        <Txt variant="muted">{short ? 'Richieste' : 'Richieste attive'}</Txt>
+      <Tile short={short} tint={REQUESTS_TINT} onPress={() => router.navigate('/richieste')}>
+        <Txt variant="muted" style={onTint}>{short ? 'Richieste' : 'Richieste attive'}</Txt>
         <Txt style={big('#f2b705', 'rgba(242, 183, 5, 0.75)')}>{fmt(stats.requests)}</Txt>
-        <Txt variant="muted">+{fmt(stats.newRequests)} oggi</Txt>
+        <Txt variant="muted" style={onTint}>+{fmt(stats.newRequests)} oggi</Txt>
       </Tile>
     ),
     exchanges: (
