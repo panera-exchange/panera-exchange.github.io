@@ -4,7 +4,7 @@ import { fonts, useTheme } from '@/theme'
 import { Btn, Card, Txt } from '@/components/ui'
 import { TopNav, pageContent } from '@/components/shell'
 
-const PROTOCOLLO_URL = 'https://panera-exchange.github.io/protocollo_BCP.pdf'
+const PROTOCOLLO_URL = 'https://panera-exchange.github.io/Protocollo_BCP.pdf'
 
 // Testo provvisorio, ripreso dal regolamento di PanEx 1.0: alcuni articoli (es. 02 e 03) vanno ancora rivisti.
 const ARTICLES = [
@@ -14,20 +14,19 @@ const ARTICLES = [
   },
   {
     title: 'Nomi speciali degli oggetti',
-    body: 'I nomi degli oggetti messi in vendita corrisondono ai nomi ufficiali trovati in gioco. Nel caso il nome non soddisfi la creativitá dell\'utente, il riquadro note serve per specificare se siano presenti enchantment o se l\'oggetto da vendere sia personalizzato.',
+    body: 'I nomi degli oggetti messi in vendita corrispondono ai nomi ufficiali trovati in gioco. Nel caso il nome non soddisfi la creatività dell\'utente, il campo "Note" serve per specificare se siano presenti enchantment o se l\'oggetto da vendere sia personalizzato.',
   },
-  
   {
     title: 'Valuta ufficiale e tasso di cambio',
     body: 'Tutti i prezzi devono essere espressi in Tosi, al tasso di cambio diamante–tosi stabilito e pubblicato dalla Banca Centrale di Panera (BCP). Non sono ammesse valutazioni parallele, baratti diretti in diamanti o prezzi che ignorino il tasso ufficiale in vigore.',
   },
   {
     title: 'Consegne',
-    body: 'All\'acquisto di un oggetto i soldi del compratore vengono prelevati istantaneamente. Il venditore è notificato dell\'ordine e deve consegnare l\'oggetto presso la cassa dell\'acquirente situata al primo piano dell\'UNIVERMAG di Brasimogne Est. Successivamente segnala l\'avvenuta consegna tramite la schermata "Ordini", l\'acquirente allora dovrá confermare l\'avvenuta consegna tramite la medesima pagina e il pagamento sará depositato sul conto del venditore. Per un economia funzionale si prega di completare questi passi nella maniera più celere possibile.',
+    body: 'All\'acquisto di un oggetto i soldi del compratore vengono prelevati istantaneamente. Il venditore è notificato dell\'ordine e deve consegnare l\'oggetto presso la cassa dell\'acquirente situata al primo piano dell\'UNIVERMAG di Brasimogne Est. Successivamente il venditore segnala l\'avvenuta consegna nella schermata "Ordini". A quel punto l\'acquirente dovrà confermare la consegna dalla stessa schermata e il pagamento sarà depositato sul conto del venditore. Per un\'economia funzionale si prega di completare questi passi nella maniera più celere possibile.',
   },
   {
     title: 'Depositi e prelievi di diamanti',
-    body: 'I diamanti non possono essere scambiati direttamente sul mercato. Ogni deposito o prelievo deve avvenire esclusivamente tramite la procedura ufficiale della BCP presso la propria sede in Brasimogne Est, previo avviso alla Presidenza della BCP e con relativa registrazione nel libro mastro e rilascio del libretto sigillato come prova della transazione.',
+    body: 'I diamanti non possono essere scambiati direttamente sul mercato. Ogni deposito o prelievo deve avvenire esclusivamente tramite la procedura ufficiale della BCP presso la propria sede in Brasimogne Est, previo avviso alla Presidenza della BCP e con relativa registrazione nel libro mastro e rilascio del libretto sigillato come prova della transazione. Gli admin registrano ogni deposito e prelievo anche su PanEx, che accredita o addebita i Tosi corrispondenti al tasso in vigore.',
   },
   {
     title: 'Prezzi onesti',
@@ -86,12 +85,16 @@ const CONSIGLI = [
     body: "Prima della consegna l'ordine può essere annullato sia da chi compra sia da chi vende, e i Tosi tornano al compratore. Una volta segnata la consegna, può annullare soltanto chi vende.",
   },
   {
+    title: 'Ordini bloccati',
+    body: "Se l'altra parte non consegna o non preme “Ricevuto”, conviene contattare un admin: dopo aver verificato in gioco può annullare l'ordine, restituendo i Tosi a chi compra, oppure concluderlo, pagando chi vende. La motivazione compare nella scheda Ordini di entrambi.",
+  },
+  {
     title: 'Tosi bloccati',
     body: "Al momento dell'acquisto i Tosi restano bloccati finché l'ordine non si chiude. La scheda Movimenti riporta sia il saldo disponibile sia l'importo bloccato negli acquisti aperti.",
   },
   {
     title: 'Controllare i prezzi prima di vendere',
-    body: "La scheda Andamento riporta, per ogni item già scambiato, l'ultimo prezzo e la media pesata, insieme al prezzo di vendita più basso e alla richiesta più alta del momento. Il “?” accanto a ogni voce ne spiega il significato.",
+    body: "La scheda Andamento riporta, per ogni item già scambiato, l'ultimo prezzo e la media pesata, insieme al prezzo di vendita più basso e alla richiesta più alta del momento. Si può filtrare per categoria e ordinare per “Più scambiati”. Il “?” accanto a ogni voce ne spiega il significato.",
   },
   {
     title: 'Le occasioni',
@@ -99,14 +102,13 @@ const CONSIGLI = [
   },
   {
     title: 'Lo storico del mercato',
-    body: "Movimenti elenca tutti gli scambi conclusi sul mercato, e l'opzione “Solo i miei” li limita ai propri. Le righe blu sono voci del proprio conto, come i Tosi assegnati dagli admin o i ricalcoli dovuti a un cambio del tasso.",
+    body: "Movimenti elenca tutti gli scambi conclusi sul mercato, e l'opzione “Solo i miei” li limita ai propri. Le righe blu sono voci del proprio conto: depositi e prelievi di diamanti, rettifiche degli admin, rimborsi di ordini annullati e ricalcoli dovuti a un cambio del tasso.",
   },
   {
     title: 'Cambio del tasso BCP',
-    body: "Quando la BCP modifica il tasso diamante–Tosi, saldi e prezzi degli annunci vengono ricalcolati automaticamente, così da mantenere lo stesso valore in diamanti.",
+    body: "Quando la BCP modifica il tasso diamante–Tosi, saldi, prezzi degli annunci e importi degli ordini in attesa vengono ricalcolati automaticamente, così da mantenere lo stesso valore in diamanti. Anche i prezzi in Andamento sono convertiti al tasso attuale, quindi un cambio di tasso non altera le variazioni di prezzo.",
   },
 ]
-
 
 // Regolamento del mercato: intestazione col sigillo BCP, articoli numerati e avvertenza finale.
 export default function Regole() {

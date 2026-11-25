@@ -1,15 +1,15 @@
-import { OnlineBadge } from '@/components/online-badge'
-import { BalanceChip, Btn } from '@/components/ui'
-import { useOrderAlerts } from '@/lib/order-alerts'
-import { useSession } from '@/lib/session'
-import { supabase } from '@/lib/supabase'
-import { fonts } from '@/theme'
-import { Image } from 'expo-image'
-import { usePathname, useRouter } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text, View, useWindowDimensions, type ViewStyle } from 'react-native'
-import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Image } from 'expo-image'
+import { usePathname, useRouter } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { supabase } from '@/lib/supabase'
+import { useSession } from '@/lib/session'
+import { useOrderAlerts } from '@/lib/order-alerts'
+import { fonts } from '@/theme'
+import { BalanceChip, Btn } from '@/components/ui'
+import { OnlineBadge } from '@/components/online-badge'
 
 // Logo PanEx: "Pan" verde, "Ex" giallo, ombra nera piena.
 export function Logo({ size = 22 }: { size?: number }) {
@@ -32,7 +32,28 @@ function RulesButton() {
   )
 }
 
-// Intestazione: logo, regole, utente, saldo e pulsante Esci.
+// Pulsante della Banca, solo per gli admin: color oro, acceso quando la pagina è aperta.
+function BankButton() {
+  const path = usePathname()
+  const router = useRouter()
+  const active = path === '/banca'
+  return (
+    <Btn title="Banca" variant="nav" color={active ? '#c9971c' : '#5c4309'} active={active}
+      onPress={() => router.navigate('/banca')} />
+  )
+}
+
+function HeaderLinks() {
+  const { isAdmin } = useSession()
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <RulesButton />
+      {isAdmin && <BankButton />}
+    </View>
+  )
+}
+
+// Intestazione: logo, regole (e banca per gli admin), utente, saldo e pulsante Esci.
 export function AppHeader() {
   const { username } = useSession()
   const insets = useSafeAreaInsets()
@@ -65,12 +86,12 @@ export function AppHeader() {
               <Text style={{ fontFamily: fonts.body, fontSize: 18, color: '#c8c8c8', marginTop: 2 }}>Panera Exchange</Text>
             </View>
           </View>
-          {narrow && <RulesButton />}
+          {narrow && <HeaderLinks />}
         </View>
         {/* Su telefono: saldo ed Esci, poi il nome, poi chi è online, tutto allineato a destra. */}
         <View style={{ alignItems: 'flex-end', gap: 4, flexShrink: 1 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-            {!narrow && <RulesButton />}
+            {!narrow && <HeaderLinks />}
             {!narrow && name}
             {balanceAndExit}
           </View>
@@ -131,7 +152,7 @@ function HeaderBackground() {
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { left: -PAN_X, right: -PAN_X, top: -PAN_Y, bottom: -PAN_Y }, smooth, moving]}>
-      <Image source={require('@/assets/images/header.png')} style={StyleSheet.absoluteFill} contentFit="cover" />
+      <Image source={require('@/assets/images/header.webp')} style={StyleSheet.absoluteFill} contentFit="cover" />
     </Animated.View>
   )
 }
